@@ -1,0 +1,56 @@
+// CATÁLOGO CENTRALIZADO (DADOS FICTÍCIOS). Para editar: altere, adicione ou remova linhas.
+// n nome | d descrição | c categoria | a animal (caes, gatos, aves, outros, todos) | s porte (pequeno, medio, grande)
+// t tipo (racoes, acessorios, utensilios, brinquedos, saude, higiene) | w peso/tamanho | p preço | o preço antigo (oferta)
+// k desenho (bag, bottle, collar, bed, bowl, bone, ball, box, house, pad) | col cor | img (URL opcional de foto real)
+const CATEGORIAS = [
+  {id:"caes",n:"Rações para cachorros",d:"Filhotes, adultos e idosos de todos os portes.",e:"🐶"},
+  {id:"gatos",n:"Rações para gatos",d:"Nutrição para cada fase da vida felina.",e:"🐱"},
+  {id:"aves",n:"Galinhas e aves",d:"Poedeiras, frangos, pintinhos e pássaros.",e:"🐔"},
+  {id:"outros",n:"Outros animais",d:"Opções para coelhos, roedores e mais.",e:"🐰"},
+  {id:"acessorios",n:"Acessórios",d:"Coleiras, guias, caminhas e casinhas.",e:"🦴"},
+  {id:"utensilios",n:"Utensílios",d:"Comedouros, bebedouros e transporte.",e:"🥣"},
+  {id:"brinquedos",n:"Brinquedos",d:"Diversão e bem-estar todos os dias.",e:"🎾"},
+  {id:"saude",n:"Medicamentos e cuidados",d:"Higiene, shampoos e cuidados pet.",e:"💊"}
+];
+const PRODUTOS = [
+ {n:"Ração Vida Plena Filhote Raças Pequenas",d:"Alimento completo para filhotes de porte pequeno.",c:"caes",a:"caes",s:"pequeno",t:"racoes",w:"3 kg",p:79.9,o:94.9,k:"bag",col:"#E51E2A"},
+ {n:"Ração Vida Plena Adulto Raças Pequenas",d:"Grãos pequenos, fáceis de mastigar.",c:"caes",a:"caes",s:"pequeno",t:"racoes",w:"10,1 kg",p:189.9,k:"bag",col:"#123D91"},
+ {n:"Ração Pelo Brilhante Adulto Médio Porte",d:"Pelagem saudável e digestão equilibrada.",c:"caes",a:"caes",s:"medio",t:"racoes",w:"15 kg",p:219.9,o:249.9,k:"bag",col:"#1F8A4C"},
+ {n:"Ração Pelo Brilhante Filhote Médio Porte",d:"Apoio ao crescimento saudável.",c:"caes",a:"caes",s:"medio",t:"racoes",w:"10,1 kg",p:164.5,k:"bag",col:"#F2A100"},
+ {n:"Ração Campo Forte Adulto Grande Porte",d:"Rica em proteínas para cães ativos.",c:"caes",a:"caes",s:"grande",t:"racoes",w:"20 kg",p:259.9,o:289.9,k:"bag",col:"#123D91"},
+ {n:"Ração Campo Forte Filhote Grande Porte",d:"Formulada para raças de crescimento longo.",c:"caes",a:"caes",s:"grande",t:"racoes",w:"15 kg",p:239.0,k:"bag",col:"#E51E2A"},
+ {n:"Ração Vida Plena Sênior Todos os Portes",d:"Cuidado extra para cães idosos.",c:"caes",a:"caes",s:"medio",t:"racoes",w:"10,1 kg",p:199.9,k:"bag",col:"#7A4FB5"},
+ {n:"Ração Mundo Pet Sênior Grande Porte",d:"Apoio às articulações de cães idosos.",c:"caes",a:"caes",s:"grande",t:"racoes",w:"15 kg",p:229.9,k:"bag",col:"#0E7C86"},
+ {n:"Ração Gatinho Feliz Filhotes",d:"Nutrição para os primeiros meses.",c:"gatos",a:"gatos",t:"racoes",w:"1 kg",p:42.9,k:"bag",col:"#F2A100"},
+ {n:"Ração Gatinho Feliz Adultos Carne",d:"Sabor irresistível para gatos adultos.",c:"gatos",a:"gatos",t:"racoes",w:"10,1 kg",p:179.9,o:209.9,k:"bag",col:"#E51E2A"},
+ {n:"Ração Gatinho Feliz Castrados",d:"Controle de peso e saúde urinária.",c:"gatos",a:"gatos",t:"racoes",w:"3 kg",p:89.9,k:"bag",col:"#123D91"},
+ {n:"Ração Mundo Pet Gatos 7+ Anos",d:"Indicada para gatos mais maduros.",c:"gatos",a:"gatos",t:"racoes",w:"1,5 kg",p:64.9,k:"bag",col:"#7A4FB5"},
+ {n:"Ração Campo Forte Poedeiras",d:"Para boa postura e ovos de qualidade.",c:"aves",a:"aves",t:"racoes",w:"25 kg",p:119.9,k:"bag",col:"#F2A100"},
+ {n:"Ração Campo Forte Frango de Corte",d:"Alta energia para ganho de peso.",c:"aves",a:"aves",t:"racoes",w:"25 kg",p:109.9,k:"bag",col:"#1F8A4C"},
+ {n:"Ração Campo Forte Pintinhos Inicial",d:"Alimento inicial para pintinhos.",c:"aves",a:"aves",t:"racoes",w:"5 kg",p:36.9,o:42.9,k:"bag",col:"#E51E2A"},
+ {n:"Mistura de Sementes para Pássaros",d:"Mix de sementes para pássaros.",c:"aves",a:"aves",t:"racoes",w:"500 g",p:14.9,k:"bag",col:"#0E7C86"},
+ {n:"Ração Coelhos e Roedores",d:"Pellets balanceados para pequenos roedores.",c:"outros",a:"outros",t:"racoes",w:"1 kg",p:27.9,k:"bag",col:"#1F8A4C"},
+ {n:"Coleira Ajustável Nylon",d:"Resistente e confortável, com fecho seguro.",c:"acessorios",a:"caes",s:"medio",t:"acessorios",w:"Tam. M",p:34.9,k:"collar",col:"#E51E2A"},
+ {n:"Coleira Peitoral Pequeno Porte",d:"Peitoral acolchoado para passeios seguros.",c:"acessorios",a:"caes",s:"pequeno",t:"acessorios",w:"Tam. P",p:44.9,k:"collar",col:"#123D91"},
+ {n:"Guia Reforçada com Alça",d:"Guia resistente para cães de grande porte.",c:"acessorios",a:"caes",s:"grande",t:"acessorios",w:"1,5 m",p:39.9,k:"collar",col:"#123D91"},
+ {n:"Caminha Macia Redonda",d:"Tecido macio e base antiderrapante.",c:"acessorios",a:"caes",s:"pequeno",t:"acessorios",w:"Tam. P",p:89.9,o:109.9,k:"bed",col:"#7A4FB5"},
+ {n:"Caminha Retangular Grande",d:"Espaço de sobra para cães grandes.",c:"acessorios",a:"caes",s:"grande",t:"acessorios",w:"Tam. G",p:169.9,k:"bed",col:"#0E7C86"},
+ {n:"Casinha Plástica para Cachorro",d:"Durável, fácil de limpar e ventilada.",c:"acessorios",a:"caes",s:"medio",t:"acessorios",w:"Tam. 3",p:229.0,k:"house",col:"#E51E2A"},
+ {n:"Arranhador Torre para Gatos",d:"Sisal e plataforma para brincar e descansar.",c:"acessorios",a:"gatos",t:"acessorios",w:"70 cm",p:119.9,k:"house",col:"#F2A100"},
+ {n:"Comedouro Inox Antiderrapante",d:"Inox com base de borracha.",c:"utensilios",a:"todos",t:"utensilios",w:"700 ml",p:24.9,k:"bowl",col:"#123D91"},
+ {n:"Comedouro Duplo Gatos",d:"Duas cumbucas em uma base elevada.",c:"utensilios",a:"gatos",t:"utensilios",w:"2 x 250 ml",p:38.9,k:"bowl",col:"#E51E2A"},
+ {n:"Bebedouro Automático",d:"Reservatório com reposição contínua.",c:"utensilios",a:"todos",t:"utensilios",w:"2 L",p:49.9,o:59.9,k:"bottle",col:"#0E7C86"},
+ {n:"Caixa de Transporte Pet",d:"Segura e arejada, com porta de grade.",c:"utensilios",a:"todos",t:"utensilios",w:"Tam. 3",p:139.9,k:"box",col:"#123D91"},
+ {n:"Bebedouro para Galinhas",d:"Bebedouro plástico para aves.",c:"utensilios",a:"aves",t:"utensilios",w:"3 L",p:21.9,k:"bowl",col:"#F2A100"},
+ {n:"Osso de Nylon Resistente",d:"Para roer com segurança.",c:"brinquedos",a:"caes",s:"grande",t:"brinquedos",w:"Tam. G",p:29.9,k:"bone",col:"#E51E2A"},
+ {n:"Bolinha de Borracha",d:"Quica e flutua, ótima para brincar.",c:"brinquedos",a:"caes",s:"pequeno",t:"brinquedos",w:"6 cm",p:12.9,k:"ball",col:"#F2A100"},
+ {n:"Bolinhas com Guizo para Gatos",d:"Kit com 6 bolinhas coloridas.",c:"brinquedos",a:"gatos",t:"brinquedos",w:"Kit 6 un.",p:16.9,k:"ball",col:"#7A4FB5"},
+ {n:"Mordedor Corda Trançada",d:"Ajuda a limpar os dentes e gastar energia.",c:"brinquedos",a:"caes",s:"medio",t:"brinquedos",w:"30 cm",p:18.9,o:22.9,k:"bone",col:"#1F8A4C"},
+ {n:"Areia Higiênica para Gatos",d:"Alto poder de absorção e controle de odores.",c:"saude",a:"gatos",t:"higiene",w:"4 kg",p:19.9,k:"bag",col:"#0E7C86"},
+ {n:"Tapete Higiênico",d:"Pacote com 30 unidades.",c:"saude",a:"caes",s:"pequeno",t:"higiene",w:"30 un.",p:54.9,k:"pad",col:"#123D91"},
+ {n:"Shampoo Neutro para Pets",d:"Limpa suavemente e perfuma.",c:"saude",a:"todos",t:"higiene",w:"500 ml",p:26.9,k:"bottle",col:"#E51E2A"},
+ {n:"Antipulgas e Carrapatos (exemplo)",d:"Item demonstrativo; consulte um veterinário.",c:"saude",a:"caes",s:"medio",t:"saude",w:"1 comprimido",p:69.9,k:"box",col:"#1F8A4C"},
+ {n:"Vermífugo (exemplo)",d:"Item demonstrativo; consulte um veterinário.",c:"saude",a:"gatos",t:"saude",w:"4 comprimidos",p:32.9,k:"box",col:"#7A4FB5"},
+ {n:"Petisco Palitos para Cães",d:"Petisco crocante sabor carne.",c:"saude",a:"caes",s:"pequeno",t:"racoes",w:"500 g",p:22.9,k:"bag",col:"#F2A100"},
+ {n:"Petisco Cremoso para Gatos",d:"Sachê cremoso, sabor atum.",c:"saude",a:"gatos",t:"racoes",w:"Caixa 4 un.",p:13.9,k:"box",col:"#E51E2A"}
+];
